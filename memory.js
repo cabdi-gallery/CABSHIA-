@@ -1,13 +1,20 @@
-// CABSHIA MEMORY WALL
-// Temporary local storage using IndexedDB.
-// Supabase connection and access security will be added later.
 
-const DB_NAME = "CABSHIA_Memory_Database";
-const DB_VERSION = 1;
-const STORE_NAME = "memories";
+// CABSHIA MEMORY WALL - SUPABASE VERSION
 
-let db;
+const SUPABASE_URL = "https://gllpjskthchlvrhaafuj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_eTc0tFn1jSmOIxy6aF6Qwg_-hBMqkXh";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const BUCKET = "cabshia-memories";
+
+let currentUser = null;
+let isAdmin = false;
 let selectedImages = [];
+let memoriesCache = [];
 
 const form = document.getElementById("memoryForm");
 const formSection = document.getElementById("memoryFormSection");
@@ -18,59 +25,14 @@ const imagePreview = document.getElementById("imagePreview");
 const modal = document.getElementById("memoryModal");
 const modalBody = document.getElementById("modalBody");
 
-function openDatabase() {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, DB_VERSION);
-
-    request.onupgradeneeded = event => {
-      const database = event.target.result;
-
-      if (!database.objectStoreNames.contains(STORE_NAME)) {
-        database.createObjectStore(STORE_NAME, {
-          keyPath: "id",
-          autoIncrement: true
-        });
-      }
-    };
-
-    request.onsuccess = event => {
-      db = event.target.result;
-      resolve(db);
-    };
-
-    request.onerror = () => reject(request.error);
-  });
-}
-
-function getAllMemories() {
-  return new Promise((resolve, reject) => {
-    const transaction = db.transaction(STORE_NAME, "readonly");
-    const store = transaction.objectStore(STORE_NAME);
-    const request = store.getAll();
-
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
-}
-
-function saveMemory(memory) {
-  return new Promise((resolve, reject) => {
-    const transaction = db.transaction(STORE_NAME, "readwrite");
-    const request = transaction.objectStore(STORE_NAME).add(memory);
-
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
-}
-
-function deleteMemory(id) {
-  return new Promise((resolve, reject) => {
-    const transaction = db.transaction(STORE_NAME, "readwrite");
-    const request = transaction.objectStore(STORE_NAME).delete(Number(id));
-
-    request.onsuccess = () => resolve();
-    request.onerror = () => reject(request.error);
-  });
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
 }
 
 function formatDate(date) {
@@ -83,16 +45,6 @@ function formatDate(date) {
   });
 }
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, character => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[character]);
-}
-
 function openForm() {
   formSection.classList.remove("hidden");
   formSection.scrollIntoView({ behavior: "smooth" });
@@ -102,8 +54,11 @@ function closeForm() {
   formSection.classList.add("hidden");
 }
 
-document.getElementById("openFormBtn").addEventListener("click", openForm);
-document.getElementById("closeFormBtn").addEventListener("click", closeForm);
+document.getElementById("openFormBtn")
+  .addEventListener("click", openForm);
+
+document.getElementById("closeFormBtn")
+  .addEventListener("click", closeForm);
 
 imageInput.addEventListener("change", () => {
   selectedImages = Array.from(imageInput.files || []);
@@ -117,12 +72,59 @@ imageInput.addEventListener("change", () => {
 
     image.src = url;
     image.alt = file.name;
-
     image.onload = () => URL.revokeObjectURL(url);
+
     imagePreview.appendChild(image);
   });
 });
 
+// Upload photos into the private Supabase bucket
+async function uploadPhotos(files) {
+  const paths = [];
+
+  for (const file of files) {
+    if (!file.type.startsWith("image/")) continue;
+
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const filePath = `${currentUser.id}/${Date.now()}-${crypto.randomUUID()}-${safeName}`;
+
+    const { error } = await supabaseClient.storage
+      .from(BUCKET)
+      .upload(filePath, file, {
+        cacheControl: "3600",
+        upsert: false,
+        contentType: file.type
+      });
+
+    if (error) {
+      // Remove files already uploaded if a later upload fails
+      if (paths.length) {
+        await supabaseClient.storage.from(BUCKET).remove(paths);
+      }
+      throw error;
+    }
+
+    paths.push(filePath);
+  }
+
+  return paths;
+}
+
+// Create temporary secure URLs for private images
+async function getPhotoURL(path) {
+  const { data, error } = await supabaseClient.storage
+    .from(BUCKET)
+    .createSignedUrl(path, 3600);
+
+  if (error) {
+    console.error("Image URL error:", error);
+    return "";
+  }
+
+  return data.signedUrl;
+}
+
+// Save a new memory
 form.addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -140,25 +142,24 @@ form.addEventListener("submit", async event => {
   button.disabled = true;
   button.textContent = "Saving...";
 
-  try {
-    const photos = await Promise.all(
-      selectedImages
-        .filter(file => file.type.startsWith("image/"))
-        .map(file => file.arrayBuffer().then(buffer => ({
-          name: file.name,
-          type: file.type,
-          data: buffer
-        })))
-    );
+  let uploadedPaths = [];
 
-    await saveMemory({
-      title,
-      date,
-      category,
-      description,
-      photos,
-      createdAt: new Date().toISOString()
-    });
+  try {
+    uploadedPaths = await uploadPhotos(selectedImages);
+
+    const { error } = await supabaseClient
+      .from("memories")
+      .insert({
+        title,
+        memory_date: date,
+        category,
+        description,
+        photo_paths: uploadedPaths,
+        created_by: currentUser.id,
+        status: isAdmin ? "approved" : "pending"
+      });
+
+    if (error) throw error;
 
     form.reset();
     selectedImages = [];
@@ -166,136 +167,229 @@ form.addEventListener("submit", async event => {
     closeForm();
 
     await renderMemories();
-    alert("Your memory has been saved ✦");
+
+    alert(
+      isAdmin
+        ? "Your memory has been saved ✦"
+        : "Your memory has been submitted for approval ✦"
+    );
 
   } catch (error) {
-    console.error(error);
-    alert("Memory could not be saved. Your device may be low on storage.");
+    console.error("Save memory error:", error);
+
+    // Clean up uploaded images if the database insert failed
+    if (uploadedPaths.length) {
+      await supabaseClient.storage.from(BUCKET).remove(uploadedPaths);
+    }
+
+    alert("Memory could not be saved. Please try again.");
+
   } finally {
     button.disabled = false;
     button.textContent = "Save This Memory ✦";
   }
 });
 
-function photoURL(photo) {
-  const blob = new Blob([photo.data], { type: photo.type });
-  return URL.createObjectURL(blob);
+// Load memories permitted by the database RLS policies
+async function getAllMemories() {
+  const { data, error } = await supabaseClient
+    .from("memories")
+    .select("*")
+    .order("memory_date", { ascending: false });
+
+  if (error) throw error;
+
+  memoriesCache = data || [];
+  return memoriesCache;
 }
 
 async function renderMemories() {
-  const memories = await getAllMemories();
+  try {
+    const memories = await getAllMemories();
 
-  memories.sort((a, b) => b.date.localeCompare(a.date));
+    const search = document.getElementById("searchMemories")
+      .value.toLowerCase().trim();
 
-  const search = document.getElementById("searchMemories")
-    .value.toLowerCase().trim();
+    const category = document.getElementById("filterCategory").value;
 
-  const category = document.getElementById("filterCategory").value;
+    const filtered = memories.filter(memory => {
+      const matchesSearch =
+        (memory.title || "").toLowerCase().includes(search) ||
+        (memory.description || "").toLowerCase().includes(search);
 
-  const filtered = memories.filter(memory => {
-    const matchesSearch =
-      memory.title.toLowerCase().includes(search) ||
-      memory.description.toLowerCase().includes(search);
+      const matchesCategory =
+        category === "All" || memory.category === category;
 
-    const matchesCategory =
-      category === "All" || memory.category === category;
+      return matchesSearch && matchesCategory;
+    });
 
-    return matchesSearch && matchesCategory;
-  });
+    gallery.innerHTML = "";
+    timeline.innerHTML = "";
 
-  gallery.innerHTML = "";
-  timeline.innerHTML = "";
+    document.getElementById("emptyMessage").style.display =
+      filtered.length === 0 ? "block" : "none";
 
-  document.getElementById("emptyMessage").style.display =
-    memories.length === 0 ? "block" : "none";
+    for (const memory of filtered) {
+      const card = document.createElement("article");
+      card.className = "memory-card";
 
-  filtered.forEach(memory => {
-    const card = document.createElement("article");
-    card.className = "memory-card";
-    card.addEventListener("click", () => showMemory(memory.id));
+      if (memory.photo_paths && memory.photo_paths.length) {
+        const image = document.createElement("img");
+        image.className = "card-image";
+        image.alt = memory.title;
 
-    if (memory.photos && memory.photos.length > 0) {
-      const image = document.createElement("img");
-      image.className = "card-image";
-      image.src = photoURL(memory.photos[0]);
-      image.alt = memory.title;
-      card.appendChild(image);
-    } else {
-      const placeholder = document.createElement("div");
-      placeholder.className = "card-no-image";
-      placeholder.textContent = "✦";
-      card.appendChild(placeholder);
+        image.src = await getPhotoURL(memory.photo_paths[0]);
+        card.appendChild(image);
+      } else {
+        const placeholder = document.createElement("div");
+        placeholder.className = "card-no-image";
+        placeholder.textContent = "✦";
+        card.appendChild(placeholder);
+      }
+
+      const info = document.createElement("div");
+      info.className = "memory-card-info";
+
+      info.innerHTML = `
+        <span>${escapeHTML(memory.category)}</span>
+        <h3>${escapeHTML(memory.title)}</h3>
+        <p>${escapeHTML(formatDate(memory.memory_date))}</p>
+        <span class="photo-count">
+          📸 ${(memory.photo_paths || []).length} photo(s)
+        </span>
+        ${memory.status === "pending"
+          ? '<span class="pending-label">Waiting for approval</span>'
+          : ""}
+      `;
+
+      card.appendChild(info);
+      card.addEventListener("click", () => showMemory(memory.id));
+      gallery.appendChild(card);
     }
 
-    const info = document.createElement("div");
-    info.className = "memory-card-info";
+    for (const memory of memories) {
+      const item = document.createElement("article");
+      item.className = "timeline-item";
 
-    info.innerHTML = `
-      <span>${escapeHTML(memory.category)}</span>
-      <h3>${escapeHTML(memory.title)}</h3>
-      <p>${escapeHTML(formatDate(memory.date))}</p>
-      <span class="photo-count">
-        📸 ${memory.photos ? memory.photos.length : 0} photo(s)
-      </span>
-    `;
+      item.innerHTML = `
+        <span>${escapeHTML(formatDate(memory.memory_date))}</span>
+        <h3>${escapeHTML(memory.title)}</h3>
+        <p>${escapeHTML(memory.category)}</p>
+      `;
 
-    card.appendChild(info);
-    gallery.appendChild(card);
-  });
+      item.addEventListener("click", () => showMemory(memory.id));
+      timeline.appendChild(item);
+    }
 
-  memories.forEach(memory => {
-    const item = document.createElement("article");
-    item.className = "timeline-item";
-    item.innerHTML = `
-      <span>${escapeHTML(formatDate(memory.date))}</span>
-      <h3>${escapeHTML(memory.title)}</h3>
-      <p>${escapeHTML(memory.category)}</p>
-    `;
-
-    item.addEventListener("click", () => showMemory(memory.id));
-    timeline.appendChild(item);
-  });
+  } catch (error) {
+    console.error("Load memories error:", error);
+    alert("Memory Wall could not load memories. Please refresh.");
+  }
 }
 
+// Open one memory
 async function showMemory(id) {
-  const memories = await getAllMemories();
-  const memory = memories.find(item => item.id === Number(id));
-
+  const memory = memoriesCache.find(item => item.id === id);
   if (!memory) return;
 
-  const photosHTML = (memory.photos || []).map(photo => {
-    const url = photoURL(photo);
+  const photoURLs = await Promise.all(
+    (memory.photo_paths || []).map(path => getPhotoURL(path))
+  );
 
-    return `<img src="${url}" alt="${escapeHTML(photo.name)}">`;
-  }).join("");
+  const photosHTML = photoURLs
+    .filter(url => url)
+    .map(url => `
+      <img src="${escapeHTML(url)}" alt="Memory photo">
+    `)
+    .join("");
 
   modalBody.innerHTML = `
     <span class="section-label">${escapeHTML(memory.category)}</span>
     <h2>${escapeHTML(memory.title)}</h2>
-    <span class="memory-date">${escapeHTML(formatDate(memory.date))}</span>
+    <span class="memory-date">
+      ${escapeHTML(formatDate(memory.memory_date))}
+    </span>
 
     <div class="modal-photos">${photosHTML}</div>
 
     <p>${escapeHTML(memory.description || "A special memory to remember.")}</p>
 
-    <button class="delete-button" id="deleteMemoryBtn">
-      Delete this memory
-    </button>
+    ${memory.status === "pending"
+      ? "<p>This memory is waiting for admin approval.</p>"
+      : ""}
+
+    ${isAdmin && memory.status === "pending"
+      ? '<button class="gold-button" id="approveMemoryBtn">Approve Memory</button>'
+      : ""}
+
+    ${isAdmin
+      ? '<button class="delete-button" id="deleteMemoryBtn">Delete this memory</button>'
+      : ""}
   `;
 
   modal.classList.remove("hidden");
 
-  document.getElementById("deleteMemoryBtn").addEventListener("click", async () => {
-    const confirmed = confirm(
-      "Are you sure you want to delete this memory and its photos?"
-    );
+  const approveButton = document.getElementById("approveMemoryBtn");
 
-    if (!confirmed) return;
+  if (approveButton) {
+    approveButton.addEventListener("click", async () => {
+      approveButton.disabled = true;
+      approveButton.textContent = "Approving...";
 
-    await deleteMemory(memory.id);
-    modal.classList.add("hidden");
-    await renderMemories();
-  });
+      const { error } = await supabaseClient
+        .from("memories")
+        .update({ status: "approved" })
+        .eq("id", memory.id);
+
+      if (error) {
+        console.error(error);
+        alert("Could not approve this memory.");
+        approveButton.disabled = false;
+        approveButton.textContent = "Approve Memory";
+        return;
+      }
+
+      modal.classList.add("hidden");
+      await renderMemories();
+      alert("Memory approved ✦");
+    });
+  }
+
+  const deleteButton = document.getElementById("deleteMemoryBtn");
+
+  if (deleteButton) {
+    deleteButton.addEventListener("click", async () => {
+      if (!confirm("Delete this memory and its photos?")) return;
+
+      deleteButton.disabled = true;
+
+      const { error } = await supabaseClient
+        .from("memories")
+        .delete()
+        .eq("id", memory.id);
+
+      if (error) {
+        console.error(error);
+        alert("Could not delete this memory.");
+        deleteButton.disabled = false;
+        return;
+      }
+
+      // Remove its photos from private storage
+      if (memory.photo_paths && memory.photo_paths.length) {
+        const { error: storageError } = await supabaseClient.storage
+          .from(BUCKET)
+          .remove(memory.photo_paths);
+
+        if (storageError) {
+          console.error("Photo cleanup error:", storageError);
+        }
+      }
+
+      modal.classList.add("hidden");
+      await renderMemories();
+    });
+  }
 }
 
 document.getElementById("closeModalBtn").addEventListener("click", () => {
@@ -314,13 +408,32 @@ document.getElementById("searchMemories")
 document.getElementById("filterCategory")
   .addEventListener("change", renderMemories);
 
+// Start Memory Wall
 async function startMemoryWall() {
   try {
-    await openDatabase();
+    const { data, error } = await supabaseClient.auth.getUser();
+
+    if (error || !data.user) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    currentUser = data.user;
+
+    const { data: adminResult, error: adminError } =
+      await supabaseClient.rpc("is_cabshia_admin");
+
+    if (adminError) {
+      throw adminError;
+    }
+
+    isAdmin = adminResult === true;
+
     await renderMemories();
+
   } catch (error) {
-    console.error(error);
-    alert("Memory Wall could not open its local database.");
+    console.error("Memory Wall startup error:", error);
+    alert("Could not connect to CABSHIA. Please sign in again.");
   }
 }
 
