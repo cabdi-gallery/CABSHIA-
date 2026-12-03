@@ -4,7 +4,7 @@ if(!window.supabase || typeof window.supabase.createClient!=="function"){const s
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let currentUser=null;
-function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;',"'":"&#39;"}[c]));}
+function escapeHTML(value){return String(value).split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;").split('"').join("&quot;").split("'").join("&#39;");}
 function setStatus(message,isError=false){$("status").textContent=message;$("status").style.color=isError?"#ff9caa":"#c9b6e5";}
 function formatDate(value){return new Date(value).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});}
 async function start(){
