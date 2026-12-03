@@ -7,15 +7,18 @@ function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&am
 function setStatus(message,isError=false){$("status").textContent=message;$("status").style.color=isError?"#ff9caa":"#c9b6e5";}
 function formatDate(value){return new Date(value).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});}
 async function start(){
+  setStatus("Checking your CABSHIA account...");
   const {data,error}=await db.auth.getUser();
-  if(error||!data.user){window.location.replace("login.html");return;}
+  if(error){setStatus("Login check failed: "+error.message,true);return;}
+  if(!data.user){window.location.replace("login.html");return;}
   currentUser=data.user;
+  setStatus("Connected. You can share a kind message.");
   await loadMessages();
 }
 async function loadMessages(){
   $("messagesList").innerHTML='<p class="muted">Loading messages...</p>';
   const {data,error}=await db.from("appreciation_messages").select("id,user_id,message,created_at").order("created_at",{ascending:false}).limit(100);
-  if(error){$("messagesList").innerHTML='<p class="empty-state">Messages could not be loaded. Please check the table permissions.</p>';return;}
+  if(error){$("messagesList").innerHTML='<p class="empty-state">Could not load notes.</p>';setStatus("Loading error: "+error.message,true);return;}
   if(!data||data.length===0){$("messagesList").innerHTML='<p class="empty-state">No appreciation notes yet. Be the first to leave a kind message. 💜</p>';return;}
   $("messagesList").innerHTML=data.map(item=>{
     const author=item.user_id===currentUser.id?"You":"Your friend";
@@ -26,16 +29,19 @@ async function sendMessage(event){
   event.preventDefault();
   const message=$("messageInput").value.trim();
   if(!message){setStatus("Please write a message first.",true);return;}
+  if(!currentUser){setStatus("Your account is not ready. Refresh the page and sign in again.",true);return;}
   $("sendBtn").disabled=true;
-  const {error}=await db.from("appreciation_messages").insert({user_id:currentUser.id,message});
+  setStatus("Sending your message...");
+  const {data,error}=await db.from("appreciation_messages").insert({user_id:currentUser.id,message}).select("id,user_id,message,created_at").single();
   $("sendBtn").disabled=false;
-  if(error){setStatus("Your message could not be saved. Please try again.",true);return;}
+  if(error){setStatus("Send failed ("+(error.code||"no code")+"): "+error.message,true);return;}
   $("messageInput").value="";
   $("charCount").textContent="0";
-  setStatus("Your kind message has been saved. Thank you! 💜");
+  setStatus("Your message was saved successfully. 💜");
+  $("messagesList").innerHTML='<p class="muted">Refreshing notes...</p>';
   await loadMessages();
 }
 $("appreciationForm").addEventListener("submit",sendMessage);
 $("messageInput").addEventListener("input",()=>$("charCount").textContent=$("messageInput").value.length);
 $("refreshBtn").addEventListener("click",loadMessages);
-start().catch(error=>{console.error(error);setStatus("Something went wrong while loading the page.",true);});
+start().catch(error=>{console.error(error);setStatus("Page error: "+(error.message||String(error)),true);});
