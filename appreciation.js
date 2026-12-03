@@ -1,5 +1,6 @@
 const SUPABASE_URL="https://gllpjskthchlvrhaafuj.supabase.co";
 const SUPABASE_KEY="sb_publishable_eTc0tFn1jSmOIxy6aF6Qwg_-hBMqkXh";
+if(!window.supabase || typeof window.supabase.createClient!=="function"){const statusNode=document.getElementById("status");if(statusNode)statusNode.textContent="Supabase library did not load. Check your internet connection and reopen this page.";throw new Error("Supabase browser library is unavailable");}
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let currentUser=null;
