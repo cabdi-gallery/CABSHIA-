@@ -76,7 +76,7 @@ createAccountButton.addEventListener("click", async function () {
 loginForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
-    const email = document.getElementById("email").value.trim();
+    const email = document.getElementById("email").value.trim().toLowerCase();
     const password = passwordInput.value;
 
     loginMessage.textContent = "Signing in...";
@@ -98,7 +98,7 @@ loginForm.addEventListener("submit", async function (event) {
 
 loginMessage.textContent = "Welcome to CABSHIA!";
 
-window.location.href = "dashboard.html";
+window.location.href = email === SHADIA_EMAIL ? "welcome.html" : "dashboard.html";
     
 
     
