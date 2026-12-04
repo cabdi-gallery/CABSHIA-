@@ -83,9 +83,13 @@ $("savedToggle").addEventListener("click",()=>$("savedList").classList.toggle("h
 async function loadBestMemories(){
  const target=$("bestMemories");
  try{
-  const {data,error}=await supabaseClient.from("memories").select("id,title,memory_date,description,photo_paths,status").eq("status","approved").order("memory_date",{ascending:false}).limit(6);
+  const {data:saves,error:savesError}=await supabaseClient.from("memory_saves").select("memory_id,user_id");
+  if(savesError)throw savesError;
+  const ids=[...new Set((saves||[]).map(row=>row.memory_id))];
+  if(!ids.length){target.innerHTML='<p class="empty">Memories saved by either of you will appear here.</p>';return;}
+  const {data,error}=await supabaseClient.from("memories").select("id,title,memory_date,description,photo_paths,status").in("id",ids).eq("status","approved").order("memory_date",{ascending:false}).limit(12);
   if(error)throw error;
-  if(!data||!data.length){target.innerHTML='<p class="empty">Approved memories from Memory Wall will appear here.</p>';return;}
+  if(!data||!data.length){target.innerHTML='<p class="empty">Memories saved by either of you will appear here.</p>';return;}
   target.innerHTML="";
   for(const m of data){
    let imageURL="";
@@ -95,9 +99,23 @@ async function loadBestMemories(){
    const info=document.createElement("div");info.className="memory-info";
    const title=document.createElement("h3");title.textContent=m.title||"A special memory";
    const desc=document.createElement("p");desc.textContent=(m.description||"A moment worth remembering.").slice(0,110);
-   info.append(title,desc);card.appendChild(info);target.appendChild(card);
+   info.append(title,desc);
+   const mySave=(saves||[]).find(row=>row.memory_id===m.id&&row.user_id===currentUser.id);
+   if(mySave){
+    const remove=document.createElement("button");remove.type="button";remove.className="memory-action is-active";remove.textContent="★ Remove my save";
+    remove.addEventListener("click",async()=>{
+     remove.disabled=true;
+     const {error:removeError}=await supabaseClient.from("memory_saves").delete().eq("memory_id",m.id).eq("user_id",currentUser.id);
+     if(removeError){console.error(removeError);remove.disabled=false;alert("Could not remove your save.");return;}
+     await loadBestMemories();
+    });
+    info.appendChild(remove);
+   }else{
+    const note=document.createElement("small");note.textContent="Saved by your CABSHIA friend";info.appendChild(note);
+   }
+   card.appendChild(info);target.appendChild(card);
   }
- }catch(error){console.error("Open When memories:",error);target.innerHTML='<p class="empty">Memories could not load right now. Please try again later.</p>';}
+ }catch(error){console.error("Open When memories:",error);target.innerHTML='<p class="empty">Saved memories could not load. Please check that the Memory Wall Like/Save database setup is complete.</p>';}
 }
 async function start(){
  const {data,error}=await supabaseClient.auth.getUser();
