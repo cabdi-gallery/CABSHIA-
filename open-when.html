@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b1c">
+  <title>CABSHIA | Open When</title>
+  <link rel="stylesheet" href="open-when.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="back-link" href="dashboard.html">← Dashboard</a>
+    <div class="brand">CABSHIA <span>✦</span></div>
+    <span class="header-note">A LITTLE LIGHT FOR EVERY MOMENT</span>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <p class="eyebrow">OPEN WHEN YOU NEED A MOMENT</p>
+      <h1>Open <span>When...</span></h1>
+      <p>Some words are for a certain day. Some memories deserve to stay close. This little place is here whenever you need it.</p>
+      <div class="ornament">✦ ───── ✧ ───── ✦</div>
+    </section>
+
+    <section class="letters panel">
+      <div class="section-top">
+        <div><p class="eyebrow">FOR ANOTHER DAY</p><h2>Our Private Letters</h2></div>
+        <span class="letter-icon">✉️</span>
+      </div>
+      <p class="section-copy">Write a message today and choose the day it can be opened. Both of you will see its envelope and opening date.</p>
+      <div class="secure-note"><strong>🔒 Private by design</strong><span>The letter system is being connected to secure database rules. The message itself will stay hidden from the recipient until its opening date.</span></div>
+      <div class="letter-status">PRIVATE LETTERS · SECURE SETUP IN PROGRESS</div>
+    </section>
+
+    <section class="words-section">
+      <div class="section-heading">
+        <p class="eyebrow">WORDS FOR YOUR MOMENTS</p>
+        <h2>What does this moment need?</h2>
+        <p>Choose a feeling or a topic. There is more than one piece in every collection.</p>
+      </div>
+      <div id="categoryList" class="category-list"></div>
+      <article class="content-card">
+        <div class="content-image-wrap">
+          <img id="pieceImage" src="" alt="">
+          <span id="pieceType" class="image-tag">STORY</span>
+        </div>
+        <div class="piece-body">
+          <p id="pieceCategory" class="piece-category"></p>
+          <h3 id="pieceTitle">Choose a collection</h3>
+          <p id="pieceText" class="piece-text">Select one of the topics above to discover a thoughtful piece.</p>
+          <div id="lessonBox" class="lesson-box hidden"><strong>✦ A thought to keep</strong><p id="pieceLesson"></p></div>
+          <p id="pieceSource" class="source"></p>
+          <div class="piece-actions">
+            <button id="previousBtn" class="outline-button" disabled>← Previous</button>
+            <button id="saveBtn" class="outline-button" disabled>♡ Save</button>
+            <button id="nextBtn" class="gold-button" disabled>Show Another →</button>
+          </div>
+        </div>
+      </article>
+      <section class="saved-section">
+        <button id="savedToggle" class="saved-toggle">♡ Your Saved Words <span id="savedCount">0</span></button>
+        <div id="savedList" class="saved-list hidden"></div>
+      </section>
+    </section>
+
+    <section class="memories-section panel">
+      <div class="section-top">
+        <div><p class="eyebrow">FROM OUR MEMORY WALL</p><h2>Our Best Memories</h2></div>
+        <span class="letter-icon">📸</span>
+      </div>
+      <p class="section-copy">The moments you have already saved in Memory Wall will appear here. No need to upload them again.</p>
+      <div id="bestMemories" class="memory-grid"><p class="loading">Loading our memories...</p></div>
+      <a class="memory-link" href="memory.html">Visit Memory Wall →</a>
+    </section>
+
+    <footer><strong>CABSHIA ✦</strong><p>Two People. One Friendship. Many Memories.</p></footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="open-when.js"></script>
+</body>
+</html>
