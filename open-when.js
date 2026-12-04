@@ -17,6 +17,23 @@ const pieces=[
 {id:"p1",category:"Positive Reminders",type:"POSITIVE REMINDER",title:"You Are Still Learning",image:"https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=1200&q=85",text:"You are allowed to be a beginner. You are allowed to ask questions, make corrections, and try again. A mistake can teach you something without defining who you are.",lesson:"Be patient with the person you are becoming.",source:"Original reminder."},
 {id:"p2",category:"Positive Reminders",type:"POSITIVE REMINDER",title:"Notice the Good",image:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85",text:"Even in a busy week, look for one good thing: a kind word, a lesson learned, a task completed, or a peaceful moment. Small good things are still worth noticing.",lesson:"Gratitude does not erase difficulties; it helps us notice that difficulties are not the whole picture.",source:"Original reminder."}
 ];
+
+const somaliContent={
+s1:{title:"Tallaabooyinka Yaryar",text:"Wiil dhalinyaro ah ayaa arkay waddo dheer oo buurta kor u baxaysa, wuxuuna dareemay in aanu bilaabi karin. Meesha ugu sarreysa aad bay uga fogayd. Nin waayeel ah ayaa ku yidhi: “Ha ballanqaadin inaad maanta buurta gaadhi doonto; ballanqaad oo keliya inaad tallaabada xigta qaaddo.” Wiilkii wuu socday, wuu nastay, haddana wuu socday. Buurtu ma gaabin, balse safarku wuxuu noqday mid suuragal ah.",lesson:"Hadafyada waaweyn waxaa lagu gaadhaa tallaabooyin yaryar oo joogto ah. Ma aha inaad maanta wax walba dhammayso; waxa keliya ee lagaa rabo waa inaad hore u socoto."},
+s2:{title:"Iftiin Daaqadda Ka Muuqda",text:"Xilli ay noloshu ku adkayd, haweeney ayaa samaysatay caado fudud: habeen kasta waxay qori jirtay hal shay oo ay maalintaas ku guulaysatay. Maalmo waxay dhammayn jirtay hawl; maalmo kalena waxay awoodi jirtay oo keliya inay kacdo oo mar kale isku daydo. Toddobaadyo ka dib, waxay aragtay in dadaalladeedii yaryaraa ay hore u sii wadeen.",lesson:"Ha yaraysan guulaha aamusan. Horumarku mar walba ma aha mid qaylo leh ama si fudud loo arko."},
+l1:{title:"Geedka Waqtigiisa Qaata",text:"Geedku hal subax kuma dheeraado. Wuxuu waqti ku bixiyaa inuu xididdo yeesho, kuwaas oo aanay dadku arkin. Marka dabaylo xooggan yimaaddaan, xididdadaas qarsoon ayaa ka caawiya inuu istaago. Dadkuna sidaas oo kale ayay yihiin: waxbarashada, tababarka iyo adkaysigu mararka qaar si qarsoon ayay u dhacaan ka hor inta aan la dareemin.",lesson:"Xididdadaada dhis: aqoon, dulqaad, akhlaaq wanaagsan iyo joogtayn. Guusha muuqata waxay ka soo baxdaa dadaal aan muuqan."},
+l2:{title:"Dhagayso Ka Hor Jawaabta",text:"Khilaaf kasta uma baahna jawaab degdeg ah. Mararka qaar qofku ma doonayo inaad wax walba u xaliso; wuxuu rabaa oo keliya in la dhagaysto. Su'aal deggan ayaa ka hortagi karta jawaab aan laga fiirsan, dulqaad yarina wuxuu ilaalin karaa saaxiibtinimo qiimo leh.",lesson:"Inaad qof fahanto ayaa marar badan ka faa'iido badan inaad dood ku guulaysato."},
+w1:{title:"Xawaarahaaga Ku Soco",text:"Safarkaaga oo dhan ha ku cabbirin cutubka qof kale. Dadku meelo kala duwan ayay ka bilaabaan, masuuliyado kala duwan ayay wataan, xawaare kala duwanna wax bay ku bartaan.",lesson:"Sii wad barashada oo ku soco xawaare aad joogtayn karto."},
+w2:{title:"Qiimaha Waqtiga",text:"“Labada dagaalyahan ee ugu awoodda badan waa dulqaadka iyo waqtiga.”",lesson:"Waxyaabaha qaar waxay u baahan yihiin dadaal joogto ah iyo waqti ku filan si ay u bislaadaan."},
+f1:{title:"Saaxiibkii Xasuustay",text:"Laba saaxiib ayaa ku mashquulay masuuliyadahooda. Saacad kasta ma wada hadli jirin, maalmo qaarkoodna way kala maqnaan jireen. Laakiin midkood ayaa xasuustay maalin muhiim ah, wuxuuna diray farriin kooban: “Waxaan kuu rajaynayaa in maanta kuu noqoto maalin wanaagsan.” Qoraalku waqti badan ma qaadan, balse wuxuu qofka kale xasuusiyay in saaxiibtinimadu sii jirto xataa marka la mashquulsan yahay.",lesson:"Saaxiibtinimada laguma cabbiro wada sheekaysi joogto ah oo keliya. Tixgelinta, ixtiraamka iyo is-xasuusintu sidoo kale waa muhiim."},
+f2:{title:"Meel Aad Ku Kobocdo",text:"Saaxiibtinimada wanaagsan waxay qof kasta siisaa fursad uu wax ku barto, khaladaad ku saxo, horumarkiisa ugu farxo, kuna fiicnaado. Ma kaa hor istaagto koritaankaaga; waxay kugu dhiirrigelisaa jidka.",lesson:"Taageera hadafyada midba midka kale, idinkoo ixtiraamaya waqtiga iyo xuduudaha qof kasta."},
+m1:{title:"Maalin Culus",text:"Neef qoto dheer qaado. Looma baahna inaad hal mar xaliso dhibaato kasta. Naftaada dulqaad sii, samee tallaabada xigta ee waxtarka leh, xasuusnow in maalin adag ay tahay qayb keliya oo sheekadaada ka mid ah.",lesson:"Hal tallaabo markiiba waa horumar."},
+m2:{title:"Xasuusin Maanta",text:"Waxaan kuu rajaynayaa in dadaalkaagu miro dhalo, niyaddaadu fududaato, maalintaadana ay ku jirto ugu yaraan hal sabab oo aad u dhoolla-caddayso. Si deggan u sii soco.",lesson:"Adiguna naftaada naxariis u muuji."},
+p1:{title:"Weli Waxaad Ku Jirtaa Barasho",text:"Waa caadi inaad bilow tahay. Waa caadi inaad su'aalo waydiiso, khaladaadka saxdo, oo mar kale isku daydo. Khaladku wax buu ku bari karaa, balse ma qeexayo qofka aad tahay.",lesson:"U dulqaado qofka aad noqonayso."},
+p2:{title:"Wanaagga U Fiirso",text:"Xataa toddobaad mashquul badan dhexdiisa, raadi hal shay oo wanaagsan: hadal naxariis leh, cashar aad baratay, hawl aad dhammaysay, ama daqiiqad deggan. Waxyaabaha yaryar ee wanaagsanina way mudan yihiin in la arko.",lesson:"Mahadnaqu dhibaatada ma tirtiro; wuxuu ina xasuusiyaa in dhibaatadu aanay ahayn sawirka oo dhan."}
+};
+let contentLanguage=localStorage.getItem("cabshiaOpenWhenLanguage")||"so";
+
 const $=id=>document.getElementById(id);
 let currentCategory=categories[0], currentIndex=0;
 let saved=JSON.parse(localStorage.getItem("cabshiaOpenWhenSaved")||"[]");
@@ -41,15 +58,17 @@ function renderPiece(){
  if(!p)return;
  $("pieceImage").src=p.image;$("pieceImage").alt=p.title;
  $("pieceType").textContent=p.type;$("pieceCategory").textContent=p.category.toUpperCase();
- $("pieceTitle").textContent=p.title;$("pieceText").textContent=p.text;
- $("pieceLesson").textContent=p.lesson;$("lessonBox").classList.toggle("hidden",!p.lesson);
- $("pieceSource").textContent=p.source||"";
+ const translated=contentLanguage==="so"?somaliContent[p.id]:null;
+ $("pieceTitle").textContent=translated?.title||p.title;$("pieceText").textContent=translated?.text||p.text;
+ $("pieceLesson").textContent=translated?.lesson||p.lesson;$("lessonBox").classList.toggle("hidden",!p.lesson);
+ $("pieceSource").textContent=contentLanguage==="so"?"Qoraal wacyigelin iyo tusaale ah.":(p.source||"");
  $("previousBtn").disabled=currentIndex===0;
  $("nextBtn").disabled=list.length<2;
  $("saveBtn").disabled=false;
  $("saveBtn").textContent=saved.includes(p.id)?"♥ Saved":"♡ Save";
  history[currentCategory]=p.id;localStorage.setItem("cabshiaOpenWhenHistory",JSON.stringify(history));
 }
+function setLanguage(language){contentLanguage=language;localStorage.setItem("cabshiaOpenWhenLanguage",language);document.querySelectorAll("[data-language]").forEach(button=>button.classList.toggle("active",button.dataset.language===language));renderPiece();}
 function renderSaved(){
  $("savedCount").textContent=saved.length;
  $("savedList").innerHTML=saved.length?saved.map(id=>{const p=pieces.find(x=>x.id===id);return p?'<div class="saved-item"><span>'+escapeHTML(p.title)+' · '+escapeHTML(p.category)+'</span><button data-remove="'+id+'">Remove</button></div>':""}).join(""):'<p class="empty">No saved words yet.</p>';
@@ -82,6 +101,6 @@ async function start(){
  const {data,error}=await supabaseClient.auth.getUser();
  if(error||!data.user){window.location.replace("login.html");return;}
  currentUser=data.user;
- renderCategories();renderPiece();renderSaved();await loadBestMemories();
+ renderCategories();document.querySelectorAll("[data-language]").forEach(button=>button.addEventListener("click",()=>setLanguage(button.dataset.language)));setLanguage(contentLanguage);renderPiece();renderSaved();await loadBestMemories();
 }
 start();
