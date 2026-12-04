@@ -607,3 +607,18 @@ button {
     grid-template-columns: 1fr;
   }
     }
+
+
+/* Memory Wall refinement */
+body{background:radial-gradient(ellipse at 50% 0%,#392253 0%,#1a1028 48%,#0c0813 100%)}
+.memory-header{min-height:340px;padding-top:78px;padding-bottom:48px}
+.container{width:min(100% - 36px,1000px)}
+.featured-memory,.memory-form-section{border-radius:22px;box-shadow:0 16px 45px #05020b35}
+.add-section{border-radius:20px}
+.gold-button{min-height:44px}
+#memoryForm input,#memoryForm textarea,#memoryForm select,.gallery-tools input,.gallery-tools select{min-height:46px;border-radius:12px}
+.memory-card{border-radius:18px}
+.memory-card:focus-within{outline:2px solid #e9cb83;outline-offset:2px}
+.gallery-section,.timeline-section{margin:56px 0}
+@media(max-width:700px){.memory-header{min-height:310px;padding:74px 18px 38px}.container{width:calc(100% - 28px)}.featured-memory{margin-top:0}.gallery-section,.timeline-section{margin:42px 0}.memory-gallery{gap:10px}.card-image{height:145px}}
+@media(max-width:420px){.memory-gallery{grid-template-columns:1fr}.card-image{height:190px}.memory-card-info{padding:16px}.add-section{gap:16px}.add-section .gold-button{width:100%}.modal{padding:10px}.modal-content{max-height:94vh}}
