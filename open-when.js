@@ -62,7 +62,8 @@ function renderPiece(){
  const translated=contentLanguage==="so"?somaliContent[p.id]:(contentLanguage==="ar"?arabicContent[p.id]:null);
  $("pieceTitle").textContent=translated?.title||p.title;$("pieceText").textContent=translated?.text||p.text;
  $("pieceLesson").textContent=translated?.lesson||p.lesson;$("lessonBox").classList.toggle("hidden",!p.lesson);
- $("pieceSource").textContent=contentLanguage==="so"?"Qoraal wacyigelin iyo tusaale ah.":(p.source||"");
+ $("pieceSource").textContent=contentLanguage==="so"?"Qoraal wacyigelin iyo tusaale ah.":(contentLanguage==="ar"?"نص توعوي وقصة توضيحية.":(p.source||""));
+ $("pieceText").dir=contentLanguage==="ar"?"rtl":"ltr";$("pieceTitle").dir=contentLanguage==="ar"?"rtl":"ltr";$("pieceLesson").dir=contentLanguage==="ar"?"rtl":"ltr";
  $("previousBtn").disabled=currentIndex===0;
  $("nextBtn").disabled=list.length<2;
  $("saveBtn").disabled=false;
