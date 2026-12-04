@@ -622,3 +622,13 @@ body{background:radial-gradient(ellipse at 50% 0%,#392253 0%,#1a1028 48%,#0c0813
 .gallery-section,.timeline-section{margin:56px 0}
 @media(max-width:700px){.memory-header{min-height:310px;padding:74px 18px 38px}.container{width:calc(100% - 28px)}.featured-memory{margin-top:0}.gallery-section,.timeline-section{margin:42px 0}.memory-gallery{gap:10px}.card-image{height:145px}}
 @media(max-width:420px){.memory-gallery{grid-template-columns:1fr}.card-image{height:190px}.memory-card-info{padding:16px}.add-section{gap:16px}.add-section .gold-button{width:100%}.modal{padding:10px}.modal-content{max-height:94vh}}
+
+
+/* Memory Wall shared Like / Save controls */
+.memory-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.memory-action{border:1px solid #80633c;border-radius:22px;padding:9px 13px;background:#241731;color:#ead9f5;font:12px Arial,sans-serif;cursor:pointer;min-height:38px}
+.memory-action span{color:#e9cb83;margin-left:4px}
+.memory-action.is-active{background:#4a315c;border-color:#e9cb83;color:#ffe8ad}
+.memory-action:disabled{opacity:.55;cursor:wait}
+.modal-memory-actions{margin:18px 0 6px}
+.memory-info small{display:block;color:#c8b7d4;font:11px Arial,sans-serif;margin-top:12px}
