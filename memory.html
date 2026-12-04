@@ -1,68 +1,68 @@
 <!DOCTYPE html>
-<html lang="so">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CABSHIA | Memory Wall</title>
-  <link rel="stylesheet" href="memory.css">
+  <link rel="stylesheet" href="memory.css?v=20261204a">
 </head>
 <body>
 
 <header class="memory-header">
-  <a href="dashboard.html" class="back-link">← Bogga Qaybaha</a>
+  <a href="dashboard.html" class="back-link">← Dashboard</a>
   <div class="memory-logo">CABSHIA</div>
-  <p class="memory-label">SAAXIIBTINIMADA • TAN IYO 23 MAY 2026</p>
-  <h1>Derbiga Xusuusaha</h1>
-  <p class="memory-description">Laba Qof. Hal Saaxiibtinimo. Xusuuso Badan.</p>
+  <p class="memory-label">OUR FRIENDSHIP • SINCE 23 MAY 2026</p>
+  <h1>Memory Wall</h1>
+  <p class="memory-description">Two People. One Friendship. Many Memories.</p>
   <div class="memory-divider">✦ ✧ ✦</div>
 </header>
 
 <main class="container">
 
   <section class="featured-memory">
-    <div class="featured-label">✦ XUSUUSTA MAANTA ✦</div>
+    <div class="featured-label">✦ FEATURED MEMORY ✦</div>
     <div class="featured-content">
       <div class="featured-image">
         <span>📸</span>
-        <p>Waqtiyadeenna Quruxda Badan</p>
+        <p>Our Beautiful Moments</p>
       </div>
       <div class="featured-info">
         <span class="memory-date">23 MAY 2026</span>
-        <h2>Saaxiibtinimo Mudan in La Xasuusto</h2>
+        <h2>A Friendship Worth Remembering</h2>
         <p>
-          Xusuus kastaa sheeko ayay sidataa.
-          Waqti kastaa wuxuu noqdaa hanti qaali ah.
-          Halkan ayay ku kaydsan yihiin waqtiyadeennu.
+          Every memory tells a story.
+          Every moment becomes something precious.
+          This is where our moments live.
         </p>
-        <span class="memory-star">✦ XUSUUS GAAR AH ✦</span>
+        <span class="memory-star">✦ SPECIAL MEMORY ✦</span>
       </div>
     </div>
   </section>
 
   <section class="add-section">
     <div>
-      <span class="section-label">KAYDI WAKHTI KASTA</span>
-      <h2>Ku dar Xusuus Cusub</h2>
-      <p>Ku kaydi waqtiyadaada gaarka ah hal meel oo qurux badan.</p>
+      <span class="section-label">SAVE A MOMENT</span>
+      <h2>Add a New Memory</h2>
+      <p>Keep your special moments together in one place.</p>
     </div>
-    <button id="openFormBtn" class="gold-button">＋ Ku dar Xusuus</button>
+    <button id="openFormBtn" class="gold-button">＋ Add Memory</button>
   </section>
 
   <section id="memoryFormSection" class="memory-form-section hidden">
     <div class="form-heading">
       <div>
-        <span class="section-label">ABUUR XUSUUS</span>
-        <h2>Cutubkeenna Cusub</h2>
+        <span class="section-label">CREATE A MEMORY</span>
+        <h2>Our Next Chapter</h2>
       </div>
       <button id="closeFormBtn" class="close-button" aria-label="Close">✕</button>
     </div>
 
     <form id="memoryForm">
-      <label for="memoryTitle">Cinwaanka xusuusta</label>
+      <label for="memoryTitle">Memory title</label>
       <input id="memoryTitle" type="text" maxlength="100"
-             placeholder="Xusuustan magac u bixi..." required>
+             placeholder="Give this memory a title..." required>
 
-      <label for="memoryDateInput">Taariikhda xusuusta</label>
+      <label for="memoryDateInput">Memory date</label>
       <input id="memoryDateInput" type="date" required>
 
       <label for="memoryQaybta">Category</label>
@@ -75,34 +75,34 @@
         <option value="Other">Other</option>
       </select>
 
-      <label for="memoryDescription">Faahfaahinta xusuusta</label>
+      <label for="memoryDescription">Memory description</label>
       <textarea id="memoryDescription" rows="4" maxlength="1500"
-                placeholder="Qor sheekada ka dambaysa xusuustan..."></textarea>
+                placeholder="Write the story behind this memory..."></textarea>
 
-      <label for="memoryImages">Dooro sawirro</label>
+      <label for="memoryImages">Choose photos</label>
       <input id="memoryImages" type="file" accept="image/*" multiple>
-      <p class="upload-note">Waxaad hal mar dooran kartaa sawirro badan.</p>
+      <p class="upload-note">You can select multiple photos.</p>
 
       <div id="imagePreview" class="image-preview"></div>
 
       <button type="submit" class="gold-button save-button">
-        Kaydi Xusuustan ✦
+        Save Memory ✦
       </button>
     </form>
   </section>
 
   <section class="gallery-section">
     <div class="gallery-heading">
-      <span class="section-label">URURINTAYADA</span>
-      <h2>Xusuuso Qurux Badan</h2>
-      <p>Sawir kastaa sheeko ayuu xambaarsan yahay.</p>
+      <span class="section-label">OUR COLLECTION</span>
+      <h2>Our Memories</h2>
+      <p>Every photo holds a story.</p>
     </div>
 
     <div class="gallery-tools">
       <input id="searchMemories" type="search"
-             placeholder="Raadi xusuus...">
+             placeholder="Search memories...">
       <select id="filterCategory">
-        <option value="All">Dhammaan xusuusaha</option>
+        <option value="All">All memories</option>
         <option value="Friendship">Friendship</option>
         <option value="Special Moment">Special Moment</option>
         <option value="Our Beginning">Our Beginning</option>
@@ -114,15 +114,15 @@
 
     <div id="memoryGallery" class="memory-gallery"></div>
     <p id="emptyMessage" class="empty-message">
-      ✦ Xusuusahaagu halkan ayay ka muuqan doonaan. Ku dar tii ugu horreysay!
+      ✦ Your memories will appear here. Add your first one!
     </p>
   </section>
 
   <section class="timeline-section">
     <div class="gallery-heading">
-      <span class="section-label">SHEEKADA SAAXIIBTINIMADA</span>
-      <h2>Taariikhda Saaxiibtinimada</h2>
-      <p>Cutub kastaa waa qayb ka mid ah safarkeenna.</p>
+      <span class="section-label">OUR FRIENDSHIP STORY</span>
+      <h2>Friendship Timeline</h2>
+      <p>Every chapter is part of our journey.</p>
     </div>
     <div id="memoryTimeline" class="timeline"></div>
   </section>
@@ -138,11 +138,11 @@
 
 <footer class="memory-footer">
   <div>CABSHIA</div>
-  <p>Laba Qof. Hal Saaxiibtinimo. Xusuuso Badan.</p>
+  <p>Two People. One Friendship. Many Memories.</p>
   <span>✦ SINCE 23 MAY 2026 ✦</span>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="memory.js"></script>
+<script src="memory.js?v=20261204a"></script>
 </body>
 </html>
