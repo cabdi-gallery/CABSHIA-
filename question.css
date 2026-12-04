@@ -1,1 +1,13 @@
 :root{--bg:#100b1c;--gold:#d8b66b;--text:#f7f0ff;--muted:#b7a9c8}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#38204e,var(--bg) 58%);color:var(--text);font-family:Arial,sans-serif}.topbar{display:flex;justify-content:space-between;padding:20px 5%;border-bottom:1px solid #ffffff18}.topbar a{color:var(--gold);text-decoration:none}.brand{font-weight:bold;letter-spacing:3px}.page{width:min(850px,92%);margin:38px auto}.intro{text-align:center;margin-bottom:32px}.intro h1{font-size:clamp(30px,6vw,46px)}h1 span{color:var(--gold)}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:bold}.muted,.intro p{color:var(--muted)}.panel,.answer-card,.history-item{background:#211632dd;border:1px solid #d8b66b44;border-radius:18px;padding:24px;margin-bottom:24px}.panel h2{font-size:28px;line-height:1.4}.panel textarea,.panel input{display:block;width:100%;background:#120d1e;color:white;border:1px solid #d8b66b55;border-radius:12px;padding:14px;font:inherit;margin:10px 0 16px}.panel label{display:block;color:#e9dff1}.actions{display:flex;justify-content:space-between;align-items:center;gap:12px}button{background:linear-gradient(100deg,#b58b54,#e0c17b);color:#21162b;border:0;border-radius:25px;padding:12px 20px;font-weight:bold;cursor:pointer}button:disabled{opacity:.5}.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.answer-card h3{color:var(--gold);font-size:14px}.answer-card p{line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.my-answer{background:#a879e822;border:1px solid #a879e855;padding:15px;border-radius:12px;margin-top:18px;white-space:pre-wrap}.history{display:grid;gap:10px}.history-item{display:flex;justify-content:space-between;gap:12px;margin:0}.history-item span,#questionDate{color:var(--muted);font-size:12px}footer{text-align:center;color:var(--muted);font-size:12px;margin:48px 0 20px}@media(max-width:500px){.panel{padding:18px}.actions,.history-item{align-items:flex-start;flex-direction:column}.actions button{width:100%}}
+
+/* Shared calm page system */
+body{background:radial-gradient(ellipse at 50% 0%,#392253,#100b1c 62%);background-attachment:fixed}
+.topbar{align-items:center;max-width:1000px;margin:auto;padding:17px 4%}
+.page{width:min(850px,calc(100% - 30px));margin:32px auto}
+.intro{padding:14px 8px 8px}
+.panel,.answer-card,.history-item{box-shadow:0 14px 36px #05020b30}
+.panel{border-radius:20px}
+.panel textarea,.panel input{min-height:48px}
+.panel button{min-height:44px}
+.answers{gap:12px}
+@media(max-width:500px){.page{margin:24px auto}.intro{margin-bottom:24px}.panel,.answer-card,.history-item{border-radius:16px}.panel h2{font-size:23px}.panel{padding:18px}.actions button{min-height:48px}}
