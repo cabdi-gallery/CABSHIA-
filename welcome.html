@@ -72,14 +72,24 @@ footer{text-align:center;color:#aa98bb;font-size:12px;margin-top:22px;letter-spa
 <p>With friendship and care,<br><b style="color:#f5c76b">Cabdi ✦</b></p>
 </section>
 
-<button class="cta" id="enterDashboard">AAN BILOWNO ✨</button>
+<button class="cta" id="enterDashboard" disabled>Hubinaya akoonka...</button>
 <footer>CABSHIA · TWO PEOPLE. ONE FRIENDSHIP. ENDLESS MEMORIES.</footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const client=window.supabase.createClient("https://gllpjskthchlvrhaafuj.supabase.co","sb_publishable_eTc0tFn1jSmOIxy6aF6Qwg_-hBMqkXh");
-(async()=>{const {data,error}=await client.auth.getUser();if(error||!data.user){location.replace("login.html");return;}if((data.user.email||"").toLowerCase()!=="shaadiyacismaan260@gmail.com"){location.replace("dashboard.html");return;}})();
-document.getElementById("enterDashboard").addEventListener("click",()=>location.href="dashboard.html");
+(async()=>{
+ const button=document.getElementById("enterDashboard");
+ const {data,error}=await client.auth.getUser();
+ if(error||!data.user){location.replace("login.html");return;}
+ if((data.user.email||"").toLowerCase()!=="shaadiyacismaan260@gmail.com"){location.replace("dashboard.html");return;}
+ button.disabled=false;
+ button.textContent="AAN BILOWNO ✨";
+ button.addEventListener("click",()=>{
+   localStorage.setItem("cabshia_welcome_seen_"+data.user.id,"yes");
+   location.href="dashboard.html";
+ });
+})();
 </script>
 </body>
 </html>
