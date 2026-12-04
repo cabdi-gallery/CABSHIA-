@@ -15,6 +15,9 @@ let currentUser = null;
 let isAdmin = false;
 let selectedImages = [];
 let memoriesCache = [];
+let likedMemoryIds = new Set();
+let savedMemoryIds = new Set();
+let likeCounts = {};
 
 const form = document.getElementById("memoryForm");
 const formSection = document.getElementById("memoryFormSection");
@@ -190,6 +193,48 @@ form.addEventListener("submit", async event => {
   }
 });
 
+// Load shared likes and saves for the two CABSHIA members
+async function loadMemoryActions() {
+  const [likesResult, savesResult] = await Promise.all([
+    supabaseClient.from("memory_likes").select("memory_id,user_id"),
+    supabaseClient.from("memory_saves").select("memory_id,user_id")
+  ]);
+  if (likesResult.error) throw likesResult.error;
+  if (savesResult.error) throw savesResult.error;
+
+  likedMemoryIds = new Set();
+  savedMemoryIds = new Set();
+  likeCounts = {};
+  (likesResult.data || []).forEach(row => {
+    likeCounts[row.memory_id] = (likeCounts[row.memory_id] || 0) + 1;
+    if (row.user_id === currentUser.id) likedMemoryIds.add(row.memory_id);
+  });
+  (savesResult.data || []).forEach(row => {
+    if (row.user_id === currentUser.id) savedMemoryIds.add(row.memory_id);
+  });
+}
+
+async function toggleMemoryAction(memoryId, action) {
+  const table = action === "like" ? "memory_likes" : "memory_saves";
+  const active = action === "like" ? likedMemoryIds.has(memoryId) : savedMemoryIds.has(memoryId);
+  const button = document.querySelector(`[data-memory-action="${action}"][data-memory-id="${CSS.escape(memoryId)}"]`);
+  if (button) button.disabled = true;
+
+  try {
+    const result = active
+      ? await supabaseClient.from(table).delete().eq("memory_id", memoryId).eq("user_id", currentUser.id)
+      : await supabaseClient.from(table).insert({ memory_id: memoryId, user_id: currentUser.id });
+    if (result.error) throw result.error;
+    await loadMemoryActions();
+    await renderMemories();
+    if (!modal.classList.contains("hidden")) await showMemory(memoryId);
+  } catch (error) {
+    console.error("Memory action error:", error);
+    alert("Could not update this memory. Please try again.");
+    if (button) button.disabled = false;
+  }
+}
+
 // Load memories permitted by the database RLS policies
 async function getAllMemories() {
   const { data, error } = await supabaseClient
@@ -254,15 +299,21 @@ async function renderMemories() {
         <span>${escapeHTML(memory.category)}</span>
         <h3>${escapeHTML(memory.title)}</h3>
         <p>${escapeHTML(formatDate(memory.memory_date))}</p>
-        <span class="photo-count">
-          📸 ${(memory.photo_paths || []).length} photo(s)
-        </span>
-        ${memory.status === "pending"
-          ? '<span class="pending-label">Waiting for approval</span>'
-          : ""}
+        <span class="photo-count">📸 ${(memory.photo_paths || []).length} photo(s)</span>
+        ${memory.status === "pending" ? '<span class="pending-label">Waiting for approval</span>' : ""}
+        <div class="memory-actions">
+          <button type="button" class="memory-action ${likedMemoryIds.has(memory.id) ? "is-active" : ""}" data-memory-action="like" data-memory-id="${escapeHTML(memory.id)}">♥ Like <span>${likeCounts[memory.id] || 0}</span></button>
+          <button type="button" class="memory-action ${savedMemoryIds.has(memory.id) ? "is-active" : ""}" data-memory-action="save" data-memory-id="${escapeHTML(memory.id)}">${savedMemoryIds.has(memory.id) ? "★ Saved" : "☆ Save"}</button>
+        </div>
       `;
 
       card.appendChild(info);
+      info.querySelectorAll("[data-memory-action]").forEach(button => {
+        button.addEventListener("click", async event => {
+          event.stopPropagation();
+          await toggleMemoryAction(memory.id, button.dataset.memoryAction);
+        });
+      });
       card.addEventListener("click", () => showMemory(memory.id));
       gallery.appendChild(card);
     }
@@ -313,6 +364,10 @@ async function showMemory(id) {
     <div class="modal-photos">${photosHTML}</div>
 
     <p>${escapeHTML(memory.description || "A special memory to remember.")}</p>
+    <div class="memory-actions modal-memory-actions">
+      <button type="button" class="memory-action ${likedMemoryIds.has(memory.id) ? "is-active" : ""}" data-memory-action="like" data-memory-id="${escapeHTML(memory.id)}">♥ Like <span>${likeCounts[memory.id] || 0}</span></button>
+      <button type="button" class="memory-action ${savedMemoryIds.has(memory.id) ? "is-active" : ""}" data-memory-action="save" data-memory-id="${escapeHTML(memory.id)}">${savedMemoryIds.has(memory.id) ? "★ Saved" : "☆ Save"}</button>
+    </div>
 
     ${memory.status === "pending"
       ? "<p>This memory is waiting for admin approval.</p>"
@@ -328,6 +383,11 @@ async function showMemory(id) {
   `;
 
   modal.classList.remove("hidden");
+  modalBody.querySelectorAll("[data-memory-action]").forEach(button => {
+    button.addEventListener("click", async () => {
+      await toggleMemoryAction(memory.id, button.dataset.memoryAction);
+    });
+  });
 
   const approveButton = document.getElementById("approveMemoryBtn");
 
@@ -429,6 +489,7 @@ async function startMemoryWall() {
 
     isAdmin = adminResult === true;
 
+    await loadMemoryActions();
     await renderMemories();
 
   } catch (error) {
