@@ -333,3 +333,26 @@
 .sign-in-button{min-height:50px}
 .back-home{padding:10px 13px;border:1px solid #ffffff24;border-radius:22px;background:#160d24aa}
 @media(max-width:480px){.login-stage{padding:76px 14px 24px}.friendship-icons{margin-top:76px}.login-panel{border-radius:20px;padding:23px 18px}.login-footer{line-height:1.8}}
+
+
+/* Create account action */
+.create-account-button{
+    width:100%;
+    min-height:48px;
+    margin-top:10px;
+    padding:13px;
+    color:#f5c76b;
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(245,199,107,.45);
+    border-radius:10px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    cursor:pointer;
+    transition:.2s;
+}
+.create-account-button:hover{
+    background:rgba(245,199,107,.1);
+    border-color:#f5c76b;
+}
+.create-account-button:disabled{opacity:.55;cursor:wait}
