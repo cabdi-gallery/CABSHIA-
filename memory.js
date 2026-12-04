@@ -18,6 +18,7 @@ let memoriesCache = [];
 let likedMemoryIds = new Set();
 let savedMemoryIds = new Set();
 let likeCounts = {};
+let memoryActionsReady = true;
 
 const form = document.getElementById("memoryForm");
 const formSection = document.getElementById("memoryFormSection");
@@ -215,6 +216,10 @@ async function loadMemoryActions() {
 }
 
 async function toggleMemoryAction(memoryId, action) {
+  if (!memoryActionsReady) {
+    alert("Like and Save are not ready yet. Please complete the CABSHIA Memory Actions SQL setup in Supabase.");
+    return;
+  }
   const table = action === "like" ? "memory_likes" : "memory_saves";
   const active = action === "like" ? likedMemoryIds.has(memoryId) : savedMemoryIds.has(memoryId);
   const button = document.querySelector(`[data-memory-action="${action}"][data-memory-id="${CSS.escape(memoryId)}"]`);
@@ -470,32 +475,37 @@ document.getElementById("filterCategory")
 
 // Start Memory Wall
 async function startMemoryWall() {
+  const { data, error } = await supabaseClient.auth.getUser();
+
+  if (error || !data.user) {
+    console.error("CABSHIA authentication check:", error);
+    window.location.href = "login.html";
+    return;
+  }
+
+  currentUser = data.user;
+
   try {
-    const { data, error } = await supabaseClient.auth.getUser();
-
-    if (error || !data.user) {
-      window.location.href = "login.html";
-      return;
-    }
-
-    currentUser = data.user;
-
     const { data: adminResult, error: adminError } =
       await supabaseClient.rpc("is_cabshia_admin");
-
-    if (adminError) {
-      throw adminError;
-    }
-
+    if (adminError) throw adminError;
     isAdmin = adminResult === true;
-
-    await loadMemoryActions();
-    await renderMemories();
-
   } catch (error) {
-    console.error("Memory Wall startup error:", error);
-    alert("Could not connect to CABSHIA. Please sign in again.");
+    console.error("CABSHIA role check:", error);
+    alert("Your account is signed in, but CABSHIA could not check your access role. Please try again.");
+    return;
   }
+
+  try {
+    await loadMemoryActions();
+    memoryActionsReady = true;
+  } catch (error) {
+    memoryActionsReady = false;
+    console.error("Memory Like/Save setup is not complete:", error);
+    alert("You are signed in. Memory Wall is available, but Like and Save need the Supabase SQL setup first.");
+  }
+
+  await renderMemories();
 }
 
 startMemoryWall();
