@@ -1,47 +1,47 @@
 <!doctype html>
-<html lang="so">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#100b1c">
   <title>CABSHIA | Appreciation Box</title>
-  <link rel="stylesheet" href="appreciation.css?v=20261203d">
+  <link rel="stylesheet" href="appreciation.css?v=20261204a">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="dashboard.html">CABSHIA ✦</a>
-    <a class="back-link" href="dashboard.html">← Bogga Qaybaha</a>
+    <a class="back-link" href="dashboard.html">← Dashboard</a>
   </header>
   <main class="page">
     <section class="intro">
       <p class="eyebrow">TWO PEOPLE. ONE FRIENDSHIP.</p>
-      <h1>Sanduuqa <span>Mahadnaqa</span></h1>
-      <p>Erayo yar ayaa maalinta qofka iftiin gelin kara.</p>
+      <h1>Appreciation <span>Box</span></h1>
+      <p>A few kind words can brighten someone’s day.</p>
     </section>
     <section class="write-card">
-      <p class="eyebrow">FARRIIN SAAXIIBTINIMO</p>
-      <h2>Ka tag farriin wanaagsan 💜</h2>
-      <p class="muted">Qor mahadnaq, fikir wanaagsan ama dhiirrigelin yar. Labadiinuba waad akhrisan kartaan farriimaha.</p>
+      <p class="eyebrow">FRIENDSHIP MESSAGE</p>
+      <h2>Leave a Kind Message 💜</h2>
+      <p class="muted">Share appreciation, a positive thought, or a little encouragement. Both of you can read the messages.</p>
       <form id="appreciationForm">
-        <label for="messageInput">Farriintaada</label>
-        <textarea id="messageInput" maxlength="1000" rows="5" required placeholder="Qor wax wanaagsan..."></textarea>
+        <label for="messageInput">Your message</label>
+        <textarea id="messageInput" maxlength="1000" rows="5" required placeholder="Write something kind..."></textarea>
         <div class="form-footer">
           <small><span id="charCount">0</span>/1000</small>
-          <button id="sendBtn" type="submit">Dir mahadnaq ✦</button>
+          <button id="sendBtn" type="submit">Send Message ✦</button>
         </div>
         <p id="status" class="status" aria-live="polite"></p>
       </form>
     </section>
     <section class="messages-section">
       <div class="section-title">
-        <div><p class="eyebrow">ERAYO LA KAYDSADO</p><h2>Farriimaheenna Mahadnaqa</h2></div>
-        <button id="refreshBtn" class="refresh-btn" type="button">Cusboonaysii ↻</button>
+        <div><p class="eyebrow">WORDS TO REMEMBER</p><h2>Our Appreciation Notes</h2></div>
+        <button id="refreshBtn" class="refresh-btn" type="button">Refresh ↻</button>
       </div>
       <div id="messagesList" class="messages-list"><p class="muted">Loading messages...</p></div>
     </section>
     <footer>CABSHIA ✦ — A friendship worth remembering.</footer>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="document.getElementById('status').textContent='Connection library failed to load. Please try again later.'"></script>
-  <script src="appreciation.js?v=20261203d"></script>
+  <script src="appreciation.js?v=20261204a"></script>
 </body>
 </html>
