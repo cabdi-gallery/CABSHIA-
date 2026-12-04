@@ -98,7 +98,12 @@ loginForm.addEventListener("submit", async function (event) {
 
 loginMessage.textContent = "Welcome to CABSHIA!";
 
-window.location.href = email === SHADIA_EMAIL ? "welcome.html" : "dashboard.html";
+if (email === SHADIA_EMAIL) {
+    const welcomeSeen = localStorage.getItem("cabshia_welcome_seen_" + data.user.id);
+    window.location.href = welcomeSeen === "yes" ? "dashboard.html" : "welcome.html";
+} else {
+    window.location.href = "dashboard.html";
+}
     
 
     
