@@ -234,3 +234,23 @@ footer strong {
   }
 }
 
+
+
+/* CABSHIA dashboard: calm hierarchy and comfortable touch targets */
+body{background:radial-gradient(ellipse at 50% 0%,#392253 0%,#1b1129 44%,#0d0915 100%)}
+.topbar{max-width:1200px;margin:auto;padding-top:18px;padding-bottom:18px}
+.logout{min-height:42px;padding:10px 18px}
+.container{max-width:1050px}
+.welcome{padding:54px 10px 30px}
+.welcome h1{letter-spacing:-.7px}
+.subtitle{line-height:1.7}
+.date-card{border-radius:22px;box-shadow:0 16px 45px #05020b30}
+.section-heading{margin:42px 0 18px}
+.menu-grid{gap:16px}
+.menu-card{position:relative;min-height:174px;border-radius:20px;background:linear-gradient(145deg,#2a1b3b,#1a1226);box-shadow:0 12px 28px #05020b20;transition:transform .22s,border-color .22s,background .22s}
+.menu-card::after{content:"↗";position:absolute;right:18px;top:17px;color:#d5b36a;opacity:.65;font-size:16px}
+.menu-card:focus-visible,.logout:focus-visible{outline:2px solid #f2d28b;outline-offset:3px}
+.menu-card p{line-height:1.65;max-width:250px}
+footer{line-height:1.8}
+@media(max-width:700px){.container{width:min(100% - 28px,560px)}.welcome{padding:38px 8px 24px}.date-card{align-items:flex-start;flex-direction:column;gap:18px;padding:20px}.clock{text-align:left}.clock span{font-size:22px}.section-heading{margin:34px 0 16px}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.menu-card{min-height:158px;padding:17px 15px}.menu-icon{font-size:25px}.menu-card h3{font-size:14px;line-height:1.4;margin:12px 0 7px}.menu-card p{font-size:12px}.menu-card::after{right:12px;top:12px}}
+@media(max-width:380px){.menu-grid{grid-template-columns:1fr}.menu-card{min-height:130px}.menu-card p{max-width:none}}
