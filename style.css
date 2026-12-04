@@ -242,3 +242,15 @@ h1 span {
         line-height: 1.8;
     }
 }
+
+
+/* CABSHIA calm welcome refinement */
+body{background:radial-gradient(ellipse at 50% 12%,#42245f 0%,#211333 42%,#10051f 100%);background-attachment:fixed}
+.welcome-content{max-width:720px;padding:28px 22px;border:1px solid #e6c47d25;border-radius:30px;background:linear-gradient(145deg,#241536a8,#12091dcc);box-shadow:0 24px 80px #05020b66;backdrop-filter:blur(10px)}
+.main-logo{max-width:560px;max-height:280px;object-fit:contain}
+.welcome-label{letter-spacing:3px}
+.description{max-width:430px}
+.time-box{display:inline-block;min-width:210px;padding:14px 22px;border:1px solid #e6c47d30;border-radius:18px;background:#10091c80}
+.enter-button{min-height:50px}
+@media(max-width:600px){.welcome-container{padding:22px 14px}.welcome-content{padding:24px 16px;border-radius:24px}.main-logo{max-width:100%;max-height:220px}.welcome-label{line-height:1.7}.time-box{margin:24px auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
