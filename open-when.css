@@ -48,3 +48,20 @@ button:disabled{opacity:.4;cursor:not-allowed}
 footer{text-align:center;padding:25px 10px 35px;color:var(--muted);font-size:12px}footer strong{display:block;color:var(--gold);letter-spacing:3px;margin-bottom:9px}
 @media(max-width:620px){.header-note{display:none}.intro{padding-top:40px}.panel{padding:18px}.content-image-wrap{height:195px}.piece-body{padding:18px}.piece-body h3{font-size:20px}.piece-actions button{flex:1}.memory-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:360px){.memory-grid{grid-template-columns:1fr}.piece-actions{flex-direction:column}}
+
+
+/* Open When: distinct reading-room layout */
+body{background:radial-gradient(ellipse at 50% 0%,#3a2451,#100b1c 62%);background-attachment:fixed}
+.topbar{max-width:1100px;margin:auto}
+.page{width:min(920px,calc(100% - 32px))}
+.intro{padding-top:48px}
+.letters{background:linear-gradient(135deg,#302044,#1a1427);box-shadow:0 16px 42px #05020b30}
+.words-section{padding:28px;border:1px solid #ffffff16;border-radius:22px;background:#17102099}
+.content-card{box-shadow:0 16px 40px #05020b45}
+.content-image-wrap{height:270px}
+.piece-body{padding:28px}
+.piece-text{font-size:15px;line-height:1.95}
+.category-btn{min-height:40px}
+.outline-button,.gold-button{min-height:43px}
+.memories-section{background:linear-gradient(135deg,#2a1c39,#171020)}
+@media(max-width:620px){.intro{padding:36px 5px 28px}.words-section{padding:15px;border-radius:18px}.content-image-wrap{height:190px}.piece-body{padding:18px}.piece-actions{display:grid;grid-template-columns:1fr 1fr}.piece-actions #nextBtn{grid-column:1/-1}.category-list{justify-content:flex-start}.category-btn{font-size:11px}.memories-section{margin-top:32px}}
