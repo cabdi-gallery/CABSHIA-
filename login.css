@@ -321,3 +321,15 @@
     }
 }
 
+
+
+/* Calm, clear mobile-first login refinement */
+.login-stage{padding-top:72px}
+.login-panel{border-color:#e6c47d55;background:linear-gradient(150deg,#211331f2,#120a1feF);box-shadow:0 24px 70px #05020b80}
+.panel-heading{text-align:center}
+.login-logo{width:64px;height:64px}
+#loginForm input{min-height:49px}
+#togglePassword{min-width:54px;min-height:44px}
+.sign-in-button{min-height:50px}
+.back-home{padding:10px 13px;border:1px solid #ffffff24;border-radius:22px;background:#160d24aa}
+@media(max-width:480px){.login-stage{padding:76px 14px 24px}.friendship-icons{margin-top:76px}.login-panel{border-radius:20px;padding:23px 18px}.login-footer{line-height:1.8}}
