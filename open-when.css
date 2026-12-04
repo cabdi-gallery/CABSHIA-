@@ -68,3 +68,6 @@ body{background:radial-gradient(ellipse at 50% 0%,#3a2451,#100b1c 62%);backgroun
 
 /* Language selector */
 .language-switch{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:0 0 16px;color:#c9bfd7;font-size:12px}.language-switch button{border:1px solid #d5b36a77;border-radius:20px;padding:9px 15px;background:#21172f;color:#e5d9ef;min-height:40px}.language-switch button.active{background:#e6c47d;color:#21172f;border-color:#e6c47d;font-weight:700}
+
+/* Arabic story reading direction */
+.piece-body [dir="rtl"]{direction:rtl;text-align:right;line-height:2;font-family:Tahoma,Arial,sans-serif}.lesson-box:has([dir="rtl"]){border-left:0;border-right:3px solid var(--gold);border-radius:10px 0 0 10px}
