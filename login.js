@@ -14,6 +14,10 @@ const passwordInput = document.getElementById("password");
 const toggleButton = document.getElementById("togglePassword");
 const loginForm = document.getElementById("loginForm");
 const loginMessage = document.getElementById("loginMessage");
+const createAccountButton = document.getElementById("createAccountButton");
+const signInButton = document.getElementById("signInButton");
+
+const SHADIA_EMAIL = "shaadiyacismaan260@gmail.com";
 
 // Show / Hide password
 toggleButton.addEventListener("click", function () {
@@ -26,6 +30,46 @@ toggleButton.addEventListener("click", function () {
         toggleButton.textContent = "Show";
         toggleButton.setAttribute("aria-label", "Show password");
     }
+});
+
+// Create Shadia's account in Supabase Auth
+createAccountButton.addEventListener("click", async function () {
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const password = passwordInput.value;
+
+    if (email !== SHADIA_EMAIL) {
+        loginMessage.textContent = "Account creation is currently reserved for the invited friend.";
+        return;
+    }
+
+    if (password.length < 6) {
+        loginMessage.textContent = "Please choose a password with at least 6 characters.";
+        return;
+    }
+
+    createAccountButton.disabled = true;
+    loginMessage.textContent = "Creating your account...";
+
+    const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+            emailRedirectTo: window.location.origin + window.location.pathname
+        }
+    });
+
+    createAccountButton.disabled = false;
+
+    if (error) {
+        loginMessage.textContent = error.message;
+        return;
+    }
+
+    if (data.session) {
+        await supabaseClient.auth.signOut();
+    }
+
+    loginMessage.textContent = "Account created. Check your email and confirm it. Access will be enabled after admin approval.";
 });
 
 // Real Supabase Login
